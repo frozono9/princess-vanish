@@ -1,21 +1,29 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { GRID_A, GRID_B, PAGE_2, DOCK, START, HOLE, vanish, touchSlot, city, slotAt, pageAfter } from '../src/trick.js';
+import { GRID_A, GRID_B, PAGE_2, DOCK, START, HOLE, vanish, touchSlot, city, letters, slotAt, pageAfter } from '../src/trick.js';
 
 const root = new URL('../', import.meta.url);
 
 test('every lookalike reveals the app it replaced', () => {
   const twins = {
-    FaceTime: 'WhatsApp', InShot: 'Instagram', 'YT Music': 'YouTube', Threads: 'X', Reminders: 'Calendar',
+    FaceTime: 'WhatsApp', InShot: 'Instagram', 'YT Music': 'YouTube', Threads: 'X', VSCO: 'ChatGPT',
     Xbox: 'Spotify', LinkedIn: 'Facebook', 'Pocket Casts': 'Airbnb', 'iTunes Store': 'Podcasts', 'Google Drive': 'Gmail',
-    BeReal: 'Uber', Shazam: 'Telegram', SoundCloud: 'Strava', VSCO: 'ChatGPT', 'Google Photos': 'Google Maps',
+    BeReal: 'Uber', Shazam: 'Telegram', Audible: 'Books', OneDrive: 'Outlook', Signal: 'Discord',
   };
   GRID_B.forEach((app, slot) => {
     if (app) assert.equal(city(touchSlot(vanish(START), slot)), twins[app[0]]);
   });
   assert.equal(GRID_B[HOLE], null);
   assert.equal(city(vanish(START)), 'Revolut');
+});
+
+test('the word game shows one unmistakable letter per app, only after the vanish', () => {
+  const shown = letters(vanish(START));
+  assert.deepEqual(shown, GRID_A.map(([label]) => label[0]));
+  assert.equal(new Set(shown).size, 16);
+  assert.equal(letters(START).length, 16);
+  assert.ok(letters(START).every((l, i) => l !== shown[i]));
 });
 
 test('no app appears twice', () => {

@@ -5,19 +5,23 @@
 // but plainly another app), so nobody notices the rest have changed too. The
 // slot the swipe starts from is all the app needs to know. Slot 15 is the hole
 // in Grid B, and starting there (or anywhere off the grid) means Revolut.
+//
+// Every app in Grid A starts with a different letter. After the vanish the word
+// game widget shows those letters in the same 4x4 layout, so the performer can
+// find any app's old spot at a glance (see letters below).
 
 export const GRID_A = [
   ['WhatsApp', 'whatsapp'], ['Instagram', 'instagram'], ['YouTube', 'youtube'], ['X', 'x'],
-  ['Calendar', 'calendar'], ['Spotify', 'spotify'], ['Facebook', 'facebook'], ['Airbnb', 'airbnb'],
+  ['ChatGPT', 'chatgpt'], ['Spotify', 'spotify'], ['Facebook', 'facebook'], ['Airbnb', 'airbnb'],
   ['Podcasts', 'podcasts'], ['Gmail', 'gmail'], ['Uber', 'uber'], ['Telegram', 'telegram'],
-  ['Strava', 'strava'], ['ChatGPT', 'chatgpt'], ['Google Maps', 'googlemaps'], ['Revolut', 'revolut'],
+  ['Books', 'books'], ['Outlook', 'outlook'], ['Discord', 'discord'], ['Revolut', 'revolut'],
 ];
 
 export const GRID_B = [
   ['FaceTime', 'facetime'], ['InShot', 'inshot'], ['YT Music', 'ytmusic'], ['Threads', 'threads'],
-  ['Reminders', 'reminders'], ['Xbox', 'xbox'], ['LinkedIn', 'linkedin'], ['Pocket Casts', 'pocketcasts'],
+  ['VSCO', 'vsco'], ['Xbox', 'xbox'], ['LinkedIn', 'linkedin'], ['Pocket Casts', 'pocketcasts'],
   ['iTunes Store', 'itunesstore'], ['Google Drive', 'drive'], ['BeReal', 'bereal'], ['Shazam', 'shazam'],
-  ['SoundCloud', 'soundcloud'], ['VSCO', 'vsco'], ['Google Photos', 'googlephotos'], null,
+  ['Audible', 'audible'], ['OneDrive', 'onedrive'], ['Signal', 'signal'], null,
 ];
 
 // Page 2, by slot. The revealed app goes in REVEAL_SLOT (column 3, row 5).
@@ -25,7 +29,7 @@ export const GRID_B = [
 export const PAGE_2 = [
   ['Safari', 'safari'], ['Camera', 'camera'], ['Netflix', 'netflix'], ['TikTok', 'tiktok'],
   ['Wallet', 'wallet'], ['Health', 'health'], ['Files', 'files'], ['Calculator', 'calculator'],
-  ['Duolingo', 'duolingo'], ['Booking.com', 'booking'],
+  ['Duolingo', 'duolingo'], ['Calendar', 'calendar'],
 ];
 export const REVEAL_SLOT = 18;
 
@@ -39,6 +43,11 @@ export const touchSlot = (state, slot) => (state.vanished && slot !== null ? { .
 
 // The weather widget's city doubles as the performer's peek.
 export const city = state => (state.vanished ? GRID_A[state.slot][0] : 'New York');
+
+// The word game widget. Before the vanish it shows ordinary letters, so the real
+// ones are never on screen next to the apps they stand for.
+const DECOY = [...'TRNEOALSMIEDHCUP'];
+export const letters = state => (state.vanished ? GRID_A.map(([label]) => label[0]) : DECOY);
 
 // Which slot a touch lands in. Each slot owns half of the gap around it, so a
 // finger that lands just beside an icon still counts. null means off the grid.
