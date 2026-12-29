@@ -1,6 +1,6 @@
 import {
   GRID_A, GRID_B, PAGE_2, REVEAL_SLOT, DOCK, START,
-  vanish, touchSlot, city, letters, slotAt, pageAfter,
+  vanish, touchSlot, city, slotAt, pageAfter,
 } from './trick.js';
 
 const TUTORIAL = 'https://youtu.be/ChytpkzLkBE';
@@ -67,19 +67,11 @@ reveal.className = 'reveal';
 reveal.append(...GRID_A.map(app => appIcon(app)));
 $('grid-2').append(place(reveal, REVEAL_SLOT));
 
-// Each tile holds both letters, so they fade over with the icons.
-const [before, after] = [letters(START), letters(vanish(START))];
-$('tiles').append(...before.map((letter, i) => {
-  const tile = document.createElement('span');
-  tile.innerHTML = `<b class="before">${letter}</b><b class="after">${after[i]}</b>`;
-  return tile;
-}));
-
 function showDate() {
   const now = new Date();
-  const weekday = now.toLocaleDateString('en-US', { weekday: 'short' });
+  const weekday = now.toLocaleDateString('en-US', { weekday: 'long' });
   for (const el of document.querySelectorAll('[data-weekday]')) {
-    el.textContent = weekday;
+    el.textContent = el.dataset.weekday === 'upper' ? weekday.toUpperCase() : weekday.slice(0, 3);
   }
   for (const el of document.querySelectorAll('[data-day]')) el.textContent = now.getDate();
 }

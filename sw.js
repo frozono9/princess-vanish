@@ -2,7 +2,7 @@
  * is ever fetched or cached. Bump CACHE_VERSION on every deploy. */
 // Change CACHE_PREFIX per project (projects on one github.io origin share caches).
 const CACHE_PREFIX = 'princess-vanish-';
-const CACHE_VERSION = `${CACHE_PREFIX}v3`;
+const CACHE_VERSION = `${CACHE_PREFIX}v4`;
 const ASSETS = [
   './',
   './index.html',
@@ -13,7 +13,6 @@ const ASSETS = [
   './icons/icon-180.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './img/airbnb.webp',
   './img/audible.webp',
   './img/background.webp',
   './img/bereal.webp',
@@ -21,6 +20,7 @@ const ASSETS = [
   './img/calculator.webp',
   './img/camera.webp',
   './img/chatgpt.webp',
+  './img/deliveroo.webp',
   './img/discord.webp',
   './img/drive.webp',
   './img/duolingo.webp',
@@ -40,7 +40,6 @@ const ASSETS = [
   './img/onedrive.webp',
   './img/outlook.webp',
   './img/phone.webp',
-  './img/pocketcasts.webp',
   './img/podcasts.webp',
   './img/revolut.webp',
   './img/safari.webp',
@@ -52,6 +51,7 @@ const ASSETS = [
   './img/tiktok.webp',
   './img/uber.webp',
   './img/vsco.webp',
+  './img/wallapop.webp',
   './img/wallet.webp',
   './img/whatsapp.webp',
   './img/x.webp',

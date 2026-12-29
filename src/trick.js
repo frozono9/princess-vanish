@@ -2,24 +2,22 @@
 //
 // It is the Princess Card Trick: every icon changes, not just theirs. Slot n of
 // Grid B is a near-twin of slot n of Grid A (same colour and same rough shape,
-// but plainly another app), so nobody notices the rest have changed too. The
+// but plainly another app), so nobody notices the rest have changed too. It is also
+// how the performer finds the spot: swipe from the icon that looks like theirs. So
+// no two apps in a grid should look alike. The
 // slot the swipe starts from is all the app needs to know. Slot 15 is the hole
 // in Grid B, and starting there (or anywhere off the grid) means Revolut.
-//
-// Every app in Grid A starts with a different letter. After the vanish the word
-// game widget shows those letters in the same 4x4 layout, so the performer can
-// find any app's old spot at a glance (see letters below).
 
 export const GRID_A = [
   ['WhatsApp', 'whatsapp'], ['Instagram', 'instagram'], ['YouTube', 'youtube'], ['X', 'x'],
-  ['ChatGPT', 'chatgpt'], ['Spotify', 'spotify'], ['Facebook', 'facebook'], ['Airbnb', 'airbnb'],
+  ['ChatGPT', 'chatgpt'], ['Spotify', 'spotify'], ['Facebook', 'facebook'], ['Wallapop', 'wallapop'],
   ['Podcasts', 'podcasts'], ['Gmail', 'gmail'], ['Uber', 'uber'], ['Telegram', 'telegram'],
   ['Books', 'books'], ['Outlook', 'outlook'], ['Discord', 'discord'], ['Revolut', 'revolut'],
 ];
 
 export const GRID_B = [
   ['FaceTime', 'facetime'], ['InShot', 'inshot'], ['YT Music', 'ytmusic'], ['Threads', 'threads'],
-  ['VSCO', 'vsco'], ['Xbox', 'xbox'], ['LinkedIn', 'linkedin'], ['Pocket Casts', 'pocketcasts'],
+  ['VSCO', 'vsco'], ['Xbox', 'xbox'], ['LinkedIn', 'linkedin'], ['Deliveroo', 'deliveroo'],
   ['iTunes Store', 'itunesstore'], ['Google Drive', 'drive'], ['BeReal', 'bereal'], ['Shazam', 'shazam'],
   ['Audible', 'audible'], ['OneDrive', 'onedrive'], ['Signal', 'signal'], null,
 ];
@@ -43,11 +41,6 @@ export const touchSlot = (state, slot) => (state.vanished && slot !== null ? { .
 
 // The weather widget's city doubles as the performer's peek.
 export const city = state => (state.vanished ? GRID_A[state.slot][0] : 'New York');
-
-// The word game widget. Before the vanish it shows ordinary letters, so the real
-// ones are never on screen next to the apps they stand for.
-const DECOY = [...'TRNEOALSMIEDHCUP'];
-export const letters = state => (state.vanished ? GRID_A.map(([label]) => label[0]) : DECOY);
 
 // Which slot a touch lands in. Each slot owns half of the gap around it, so a
 // finger that lands just beside an icon still counts. null means off the grid.

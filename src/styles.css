@@ -57,24 +57,14 @@ img, svg { display: block; pointer-events: none; -webkit-user-drag: none; }
 .sky { top: calc(90 * var(--u)); display: flex; align-items: center; gap: calc(9 * var(--u)); }
 .sky svg { color: #ffd60a; }
 .range { top: calc(106.5 * var(--u)); font-weight: 400; color: #fffc; }
-.words { background: linear-gradient(160deg, #fbf6ea, #efe5d0); color: #2c2a26; }
-.tiles {
-  top: calc(11 * var(--u)); left: calc(12 * var(--u));
-  width: calc(131 * var(--u)); height: calc(116 * var(--u));
-  display: grid; grid-template: repeat(4, 1fr) / repeat(4, 1fr); gap: calc(4 * var(--u));
-}
-.tiles span {
-  display: grid; place-items: center;
-  border-radius: calc(6 * var(--u));
-  background: #fff; box-shadow: 0 calc(1 * var(--u)) calc(1.5 * var(--u)) #6b5a3a40;
-  font-size: calc(16 * var(--u)); line-height: 1;
-}
-.tiles b { grid-area: 1 / 1; font-weight: 700; transition: opacity .3s ease-in-out; }
-.tiles .after, .vanished .tiles .before { opacity: 0; }
-.vanished .tiles .after { opacity: 1; }
-.words .source, .words .found { bottom: calc(8 * var(--u)); font-size: calc(11 * var(--u)); color: #2c2a2699; }
-.words .source { left: calc(13 * var(--u)); }
-.words .found { left: auto; right: calc(13 * var(--u)); }
+.calendar { background: linear-gradient(135deg, #000000b3, #00000080); }
+.calendar > * { left: calc(14 * var(--u)); }
+.weekday { top: calc(12 * var(--u)); font-size: calc(10 * var(--u)); color: #ff453acc; }
+.day { top: calc(24 * var(--u)); font-size: calc(28 * var(--u)); font-weight: 300; }
+.birthdays { top: calc(63 * var(--u)); display: flex; align-items: center; gap: calc(6 * var(--u)); }
+.birthdays svg { color: #0a84ff; }
+.event { top: calc(86 * var(--u)); font-size: calc(11 * var(--u)); color: #ff453a; }
+.when { top: calc(101.5 * var(--u)); font-size: calc(10 * var(--u)); font-weight: 400; color: #fff9; }
 
 /* Icons */
 .grids { position: relative; width: calc(323 * var(--u)); height: calc(382.33 * var(--u)); }
