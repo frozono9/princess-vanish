@@ -82,11 +82,10 @@ img, svg { display: block; pointer-events: none; -webkit-user-drag: none; }
 .app .art { width: calc(62 * var(--u)); height: calc(62 * var(--u)); border-radius: calc(14 * var(--u)); overflow: hidden; flex: none; }
 .app .art img { width: 100%; height: 100%; }
 .app .label { white-space: nowrap; line-height: calc(14.33 * var(--u)); }
-.today { position: relative; background: #fff; text-align: center; }
+.today { position: relative; background: linear-gradient(#fff, #ececec); text-align: center; }
 .today span { position: absolute; left: 0; right: 0; white-space: nowrap; }
-.today [data-weekday] { top: calc(5 * var(--u)); font-size: calc(11.5 * var(--u)); font-weight: 400; color: #ff3b30; }
-.today [data-weekday].long { font-size: calc(10 * var(--u)); top: calc(6 * var(--u)); }
-.today [data-day] { top: calc(15.5 * var(--u)); font-size: calc(37 * var(--u)); font-weight: 200; color: #000; letter-spacing: -.02em; }
+.today [data-weekday] { top: calc(7 * var(--u)); font-size: calc(12 * var(--u)); font-weight: 600; color: #ff3b30; }
+.today [data-day] { top: calc(18.5 * var(--u)); font-size: calc(32 * var(--u)); font-weight: 500; color: #1c1c1e; letter-spacing: -.02em; }
 
 /* All 16 possible reveals are in the page already, so nothing loads mid-trick. */
 .reveal { position: relative; opacity: 0; transition: opacity .3s ease-in-out; }

@@ -71,8 +71,7 @@ function showDate() {
   const now = new Date();
   const weekday = now.toLocaleDateString('en-US', { weekday: 'long' });
   for (const el of document.querySelectorAll('[data-weekday]')) {
-    el.textContent = el.dataset.weekday === 'upper' ? weekday.toUpperCase() : weekday;
-    el.classList.toggle('long', weekday.length > 7);
+    el.textContent = el.dataset.weekday === 'upper' ? weekday.toUpperCase() : weekday.slice(0, 3);
   }
   for (const el of document.querySelectorAll('[data-day]')) el.textContent = now.getDate();
 }

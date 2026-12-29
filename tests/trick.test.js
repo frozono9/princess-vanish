@@ -5,17 +5,22 @@ import { GRID_A, GRID_B, PAGE_2, DOCK, START, HOLE, vanish, touchSlot, city, slo
 
 const root = new URL('../', import.meta.url);
 
-test('slots reproduce the original app mapping', () => {
-  const original = {
-    Music: 'Instagram', Spotify: 'Whatsapp', FilmIn: 'Memos', Shazam: 'Safari', TV: 'Clock', Center: 'News',
-    Outlook: 'Authenticator', Reminders: 'Calendar', Settings: 'Camera', PayPal: 'Messenger', zim: 'Podcasts',
-    NFC: 'Reddit', Health: 'Youtube', Colors: 'Maps', CapCut: 'ChatGPT',
+test('every lookalike reveals the app it replaced', () => {
+  const twins = {
+    FaceTime: 'WhatsApp', InShot: 'Instagram', 'YT Music': 'YouTube', Threads: 'X', Reminders: 'Calendar',
+    Xbox: 'Spotify', LinkedIn: 'Facebook', 'Pocket Casts': 'Airbnb', 'iTunes Store': 'Podcasts', 'Google Drive': 'Gmail',
+    BeReal: 'Uber', Shazam: 'Telegram', SoundCloud: 'Strava', VSCO: 'ChatGPT', 'Google Photos': 'Google Maps',
   };
   GRID_B.forEach((app, slot) => {
-    if (app) assert.equal(city(touchSlot(vanish(START), slot)), original[app[0]]);
+    if (app) assert.equal(city(touchSlot(vanish(START), slot)), twins[app[0]]);
   });
   assert.equal(GRID_B[HOLE], null);
   assert.equal(city(vanish(START)), 'Revolut');
+});
+
+test('no app appears twice', () => {
+  const all = [...GRID_A, ...GRID_B, ...PAGE_2, ...DOCK].filter(Boolean).map(a => a[1]);
+  assert.equal(new Set(all).size, all.length);
 });
 
 test('no app from Grid A is still on screen after the vanish', () => {

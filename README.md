@@ -7,7 +7,7 @@ Plain static files, with no build step or dependencies. It works offline once it
 ## Performing
 
 1. Open it from the Home Screen. They think of any of the 16 apps.
-2. **Tap an empty spot or a widget** (not an icon). All 16 apps are swapped for 15 lookalikes in similar colours, leaving one gap.
+2. **Tap an empty spot or a widget** (not an icon). As in the Princess Card Trick, every icon changes: 15 are swapped for near-twins (Spotify for Xbox, Uber for BeReal) and one slot is left empty.
 3. They name their app. **Start your swipe to the next page on the spot where it used to be.** That app is waiting on page 2. For Revolut, start on the gap.
 4. **Tap Phone** in the dock to reset.
 
@@ -28,7 +28,7 @@ It has to be served over HTTPS. In Safari, open the Share menu, tap View More if
 | `src/styles.css` | Layout, using the SwiftUI app's sizes. |
 | `sw.js` | Offline cache. **Bump `CACHE_VERSION` on every deploy.** |
 
-`GRID_A` and `GRID_B` match by position, so to swap an app, change the same slot in both and put its image in `img/`.
+`GRID_A` and `GRID_B` match by position, so to swap an app, change the same slot in both and put its image in `img/`. Pick twins with the same background colour and the same rough shape, but plainly a different app. An app can only appear once across both grids, page 2 and the dock, and `sw.js` has to list every image.
 
 ```sh
 npm run serve   # http://localhost:8080
